@@ -3,14 +3,7 @@ import os
 import requests
 
 import libs.links as url
-
-
-class Client:
-	def __init__(self, homeserver: str, access_token: str, user_id: str, device_id: str):
-		self.homeserver = homeserver
-		self.access_token = access_token
-		self.user_id = user_id
-		self.device_id = device_id
+from libs.classes import Client
 
 # Check if the .env file exists and load it
 def first_auth(client: Client) -> bool:

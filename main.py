@@ -2,11 +2,16 @@ from prompt_toolkit import PromptSession
 from dotenv import load_dotenv
 from pathlib import Path
 
-from libs.auth import first_auth, Client
+from libs.auth import first_auth
+from libs.classes import Client
 
 env_path = Path(__file__).resolve().parent / ".env"
 load_dotenv(dotenv_path=env_path, override=True)
 
+def help() -> None:
+	print("Available commands:")
+	print("/h or /help - Show this help message")
+	print("/e or /q - Exit the application")
 
 def main() -> None:
 	minitrix = Client(None, None, None, None)
@@ -32,6 +37,11 @@ def main() -> None:
 		if line.lower() in ("/e", "/q"):
 			print("Exiting...")
 			break
+
+		# Help command
+		if line.lower() in ("/h", "/help"):
+			help()
+			continue
 
 		# Unknown command
 		if line.startswith("/"):
