@@ -5,6 +5,7 @@ class Client:
 		self.user_id = user_id
 		self.device_id = device_id
 		self.space_list = {}
+		self.next_batch = ""
 
 class Room:
 	def __init__(self, room_id: str, name: str, topic: str):

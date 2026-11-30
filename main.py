@@ -4,6 +4,7 @@ from pathlib import Path
 
 from libs.auth import first_auth
 from libs.classes import Client
+import libs.rooms as rooms
 
 env_path = Path(__file__).resolve().parent / ".env"
 load_dotenv(dotenv_path=env_path, override=True)
@@ -37,6 +38,10 @@ def main() -> None:
 		if line.lower() in ("/e", "/q"):
 			print("Exiting...")
 			break
+
+		if line.lower() in ("/r", "/rooms"):
+			get_room_info = rooms.get_room_info(minitrix)
+			continue
 
 		# Help command
 		if line.lower() in ("/h", "/help"):

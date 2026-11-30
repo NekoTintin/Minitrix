@@ -9,10 +9,13 @@ logout_url = "{url}/_matrix/client/v3/logout"
 # Rooms
 ## GET
 rooms_url = "{url}/_matrix/client/v3/joined_rooms"
-## GET
-room_info_url = "{url}/_matrix/client/v3/rooms/{room_id}/state/m.room.name"
-## GET
+sync_url = "{url}/_matrix/client/v3/sync"
+state_room_url = "{url}/_matrix/client/v3/rooms/{room_id}/state"
+room_name_url = "{url}/_matrix/client/v3/rooms/{room_id}/state/m.room.name"
+room_topic_url = "{url}/_matrix/client/v3/rooms/{room_id}/state/m.room.topic"
 users_pseudo_url = "{url}/_matrix/client/v3/rooms/{room_id}/joined_members"
+dm_room_list_url = "{url}/_matrix/client/v3/users/{user_id}/account_data/m.direct"
+room_create_url = "{url}/_matrix/client/v3/rooms/{room_id}/state/m.room.create"
 
 # Messages history
 ## GET
